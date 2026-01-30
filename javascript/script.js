@@ -2,7 +2,7 @@
   // Import the functions you need from the SDKs you need
   import { initializeApp } from "https://www.gstatic.com/firebasejs/12.7.0/firebase-app.js";
    import { getAuth,signInWithEmailAndPassword,onAuthStateChanged,signOut } from "https://www.gstatic.com/firebasejs/12.7.0/firebase-auth.js";
-   import { getDatabase,set,ref,get,remove } from "https://www.gstatic.com/firebasejs/12.7.0/firebase-database.js";
+   import { getDatabase,set,ref,get,remove,update} from "https://www.gstatic.com/firebasejs/12.7.0/firebase-database.js";
   // TODO: Add SDKs for Firebase products that you want to use
   // https://firebase.google.com/docs/web/setup#available-libraries
 
@@ -145,13 +145,23 @@
 
     const update_btn = document.querySelector('.update_btn')
       update_btn.classList.add('show')
-      document.querySelector('.post-btn').classList.add('hide')
+      document.querySelector(`.post_btn`).classList.add('hide')
+
       update_btn.addEventListener('click',update_Form)
       function update_Form(){
         const title = document.querySelector('#title').value;
         const post_content = document.querySelector('#post_content').value;
 
-        update(ref(db, 'post/'))
+        update(ref(db, `post/${key}`),{
+          title:title,
+          post_content:post_content
+        })
+
+        GetPostData()
+
+        document.querySelector('#title').value="";
+        document.querySelector('#post_content').value="";
+  
       }
 };
 

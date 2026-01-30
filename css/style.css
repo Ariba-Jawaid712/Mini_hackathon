@@ -10,6 +10,11 @@ body{
    font-family: sans-serif;
    background-color: rgb(245, 251, 253);
    counter-reset: section;
+   min-height: 100vh;
+   background: linear-gradient(135deg, #afbbf1, #c2a8db);
+   display: flex;
+   justify-content: center;
+   align-items: center;
 }
 .login{
     width: 50%;
@@ -28,23 +33,26 @@ body{
 }
 
 .login input{
-    display: block;
-    margin: 10px 0;
-    padding: 5px 10px;
-    border: 1px solid #111;
-    outline: none;
     width: 50%;
+  padding: 12px;
+  margin: 10px 0;
+  border-radius: 6px;
+  border: 1px solid #ccc;
+  outline: none;
+  font-size: 15px;
 }
 
 .login button{
-     width: 30%;
-    padding: 5px 10px;
-    border: 1px solid #111;
-    background-color: purple;
-    color: #fff;
-    text-align: center;
-    transition: 0.4s ease-in;
-    cursor: pointer;
+     width: 50%;
+  padding: 12px;
+  margin-top: 15px;
+  background: #667eea;
+  color: white;
+  border: none;
+  border-radius: 6px;
+  font-size: 16px;
+  cursor: pointer;
+  transition: background 0.3s ease;
 }
 
 .login button:hover{
@@ -53,7 +61,7 @@ body{
 }
 
 .my_blog header {
-    background-color: rgb(124, 30, 124);
+    background-color:rgb(124, 30, 124);
     color: #fff;
     width: 70%;
     padding: 30px 20px;
@@ -95,29 +103,38 @@ body{
     padding: 30px;
 }
    
-.main_content .post_form input ,textarea{
+.post_form input,
+.post_form textarea{
     width: 100%;
-    border: 1px solid #111;
-    padding: 50px 0;
-    margin: 20px 0;
+    padding: 12px 15px;
+    margin: 15px 0;
+    border-radius: var(--radius);
+    border: 1px solid #ddd;
+    resize: none;
+}
+
+.post_form textarea{
+    min-height: 150px;
 }
 
 .main_content .post_form button{
     width: 100%;
     background: #111;
     color: #fff;
+    border-radius: 5px;
     border: 1px solid #111;
     transition: 0,5s ease-in-out;
+    padding: 10px;
 }
 
 .main_content .post_form button:hover{
     background: transparent;
+    color: #111;
 }
 
 .my_blog{
     display: none;
 }
-
 .update_btn{
     display: none;
 }
@@ -157,10 +174,12 @@ body{
 
 .my_content table tr button.delete{
     background: rgb(106, 8, 8);
+    border-radius: 5px;
 }
 
 .my_content table tr button.update{
     background: rgb(8, 67, 106);
+    border-radius: 5px;
 }
 
 .my_content table tr button:hover{
@@ -177,4 +196,115 @@ body{
 .postNumber::before{
     counter-increment: section;
     content: counter(section);
+}
+
+.single_post header {
+    background-color:rgb(124, 30, 124);
+    color: #fff;
+    width: 70%;
+    padding: 30px 20px;
+    text-align: right;
+    border-radius: 10px;
+    margin: 20px 30px; 
+    font-size: 25px;
+    font-weight: bold;
+}
+
+.single_post header ul li {
+    display: inline-block;
+    margin: 0 10px;
+}
+
+.single_post header ul li a{
+    color: #fff;
+}
+
+.table{
+    width: 50%;
+    margin: 0 auto;
+    padding: 60px 0;
+}
+
+.post{
+    margin: 20px 0;
+    box-shadow: rgba(0, 0, 0, 0.16) 0px 1px 4px;
+    padding: 20px;
+}
+
+.post h2{
+    padding: 20px 0;
+    margin: 10px 0;
+}
+.footer_text{
+    background-color: rgb(124, 30, 124);
+    color: #fff;
+    width: 70%;
+    padding: 10px 20px;
+    text-align: center;
+    border-radius: 10px;
+    margin: 20px 30px; 
+    font-weight: bold;
+}
+
+
+.auth-container {
+  width: 50%;
+    margin: 0 auto;
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-direction: column;
+}
+
+.auth-container h2 {
+  margin-bottom: 20px;
+  color: #333;
+}
+
+.auth-container input {
+  width: 50%;
+  padding: 12px;
+  margin: 10px 0;
+  border-radius: 6px;
+  border: 1px solid #ccc;
+  outline: none;
+  font-size: 15px;
+}
+
+.auth-container input:focus {
+  border-color: #667eea;
+}
+
+.auth-container button {
+  width: 50%;
+  padding: 12px;
+  margin-top: 15px;
+  background: #667eea;
+  color: white;
+  border: none;
+  border-radius: 6px;
+  font-size: 16px;
+  cursor: pointer;
+  transition: background 0.3s ease;
+}
+
+.auth-container button:hover {
+  background: #5a67d8;
+}
+
+.auth-container p {
+  margin-top: 15px;
+  font-size: 14px;
+  color: #555;
+}
+
+.auth-container a {
+  color: #667eea;
+  text-decoration: none;
+  font-weight: bold;
+}
+
+.auth-container a:hover {
+  text-decoration: underline;
 }
